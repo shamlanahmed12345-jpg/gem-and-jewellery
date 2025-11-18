@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gem & Jewelry - Admin Panel</title>
+    <link rel="stylesheet" href="css/style_updated.css">
+    <link rel="icon" href="image/logo.jpg" type="image/jpg">
+</head>
+<body>
+    <header>
+        <h1>Admin Panel</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <p>This is a placeholder for the admin panel. You can use this page to add more images and change the prices of products.</p>
+
+        <h2>Add New Product</h2>
+        <form>
+            <label for="productName">Product Name:</label>
+            <input type="text" id="productName" name="productName"><br><br>
+
+            <label for="productImage">Product Image URL:</label>
+            <input type="text" id="productImage" name="productImage"><br><br>
+
+            <label for="productPrice">Product Price:</label>
+            <input type="number" id="productPrice" name="productPrice"><br><br>
+
+            <button type="submit">Add Product</button>
+        </form>
+
+        <h2>Change Product Price</h2>
+        <form>
+            <label for="productToUpdate">Select Product:</label>
+            <select id="productToUpdate" name="productToUpdate">
+                <option value="filigree">Filigree Jewelry</option>
+                <option value="milgrain">Milgrain Jewelry</option>
+                <option value="asscher">Asscher Cut Diamond</option>
+                <!-- Add options for all products -->
+            </select><br><br>
+
+            <label for="newPrice">New Price:</label>
+            <input type="number" id="newPrice" name="newPrice"><br><br>
+
+            <button type="submit">Update Price</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Gem & Jewelry</p>
+    </footer>
+</head>
+</body>
+    

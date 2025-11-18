@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - LuxeGems</title>
+    <link rel="stylesheet" href="css/style_updated.css">
+    <link rel="stylesheet" href="css/checkout-styles.css">
+    <link rel="icon" href="image/logo.jpg" type="image/jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Add any additional styles here */
+    </style>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div id="particles"></div>
+
+    <header class="checkout-header">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">LUXE<span>GEMS</span></a>
+            </div>
+            <nav class="checkout-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="product.html" class="nav-link">Collection</a>
+                <a href="cart.html" class="nav-link">Your Cart</a>
+                <a href="checkout.html" class="nav-link active">Checkout</a>
+            </nav>
+            <div class="checkout-progress">
+                <div class="progress-step active">1. Shipping</div>
+                <div class="progress-step">2. Payment</div>
+                <div class="progress-step">3. Confirmation</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="checkout-main">
+        <div class="container">
+            <div class="checkout-wrapper">
+                <div class="checkout-form-container">
+                    <div class="form-header">
+                        <h1><i class="fas fa-gem"></i> Complete Your Purchase</h1>
+                        <p>Secure checkout powered by LUXE GEMS</p>
+                    </div>
+                    
+                    <form id="checkoutForm" class="checkout-form">
+                        <!-- Contact Information -->
+                        <fieldset class="form-section">
+                            <legend><i class="fas fa-user"></i> Contact Information</legend>
+                            <div class="form-group">
+                                <input type="email" id="email" name="email" placeholder=" " required>
+                                <label for="email">Email Address</label>
+                                <span class="input-icon"><i class="fas fa-envelope"></i></span>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="phone" name="phone" placeholder=" ">
+                                <label for="phone">Phone Number (Optional)</label>
+                                <span class="input-icon"><i class="fas fa-phone"></i></span>
+                            </div>
+                        </fieldset>
+
+                        <!-- Shipping Information -->
+                        <fieldset class="form-section">
+                            <legend><i class="fas fa-truck"></i> Shipping Information</legend>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <input type="text" id="firstName" name="firstName" placeholder=" " required>
+                                    <label for="firstName">First Name</label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="lastName" name="lastName" placeholder=" " required>
+                                    <label for="lastName">Last Name</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="text" id="address" name="address" placeholder=" " required>
+                                <label for="address">Street Address</label>
+                                <span class="input-icon"><i class="fas fa-home"></i></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="text" id="apartment" name="apartment" placeholder=" ">
+                                <label for="apartment">Apartment, suite, etc. (Optional)</label>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <input type="text" id="city" name="city" placeholder=" " required>
+                                    <label for="city">City</label>
+                                </div>
+                                <div class="form-group">
+                                    <select id="country" name="country" required>
+                                        <option value="" disabled selected></option>
+                                        <option value="US">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="IN">India</option>
+                                    </select>
+                                    <label for="country">Country/Region</label>
+                                    <span class="select-arrow"><i class="fas fa-chevron-down"></i></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <input type="text" id="state" name="state" placeholder=" " required>
+                                    <label for="state">State/Province</label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="postalCode" name="postalCode" placeholder=" " required>
+                                    <label for="postalCode">Postal Code</label>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Payment Method -->
+                        <fieldset class="form-section">
+                            <legend><i class="fas fa-credit-card"></i> Payment Method</legend>
+                            
+                            <div class="payment-method">
+                                <div class="payment-option active" data-payment="credit">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Credit Card</span>
+                                </div>
+                                <div class="payment-option" data-payment="paypal">
+                                    <i class="fab fa-cc-paypal"></i>
+                                    <span>PayPal</span>
+                                </div>
+                                <div class="payment-option" data-payment="apple">
+                                    <i class="fab fa-apple-pay"></i>
+                                    <span>Apple Pay</span>
+                                </div>
+                            </div>
+
+                            <!-- Credit Card Form -->
+                            <div id="creditCardForm" class="payment-form">
+                                <div class="form-group">
+                                    <input type="text" id="cardNumber" name="cardNumber" placeholder=" " required>
+                                    <label for="cardNumber">Card Number</label>
+                                    <div class="card-icons">
+                                        <i class="fab fa-cc-visa"></i>
+                                        <i class="fab fa-cc-mastercard"></i>
+                                        <i class="fab fa-cc-amex"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <input type="text" id="cardName" name="cardName" placeholder=" " required>
+                                    <label for="cardName">Name on Card</label>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <input type="text" id="expiryDate" name="expiryDate" placeholder=" " required>
+                                        <label for="expiryDate">Expiration (MM/YY)</label>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="cvv" name="cvv" placeholder=" " required>
+                                        <label for="cvv">CVV</label>
+                                        <span class="cvv-info" title="3 or 4 digit security code">
+                                            <i class="fas fa-question-circle"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PayPal Form (Hidden by default) -->
+                            <div id="paypalForm" class="payment-form" style="display: none;">
+                                <div class="paypal-info">
+                                    <p>You'll be redirected to PayPal to complete your purchase securely.</p>
+                                    <button type="button" class="paypal-btn">
+                                        <i class="fab fa-paypal"></i> Continue with PayPal
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Apple Pay Form (Hidden by default) -->
+                            <div id="applePayForm" class="payment-form" style="display: none;">
+                                <div class="apple-pay-info">
+                                    <p>Complete your purchase with Face ID or Touch ID.</p>
+                                    <button type="button" class="apple-pay-btn">
+                                        <i class="fab fa-apple"></i> Pay with Apple Pay
+                                    </button>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Terms and Conditions -->
+                        <div class="terms-section">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <span class="checkmark"></span>
+                                Subscribe to our newsletter for exclusive offers
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">Complete Order</span>
+                            <span class="btn-icon">
+                                <i class="fas fa-lock"></i>
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </button>
+
+                        <div class="secure-checkout">
+                            <i class="fas fa-lock"></i>
+                            <span>Secure Checkout</span>
+                            <div class="payment-methods">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fab fa-cc-amex"></i>
+                                <i class="fab fa-cc-discover"></i>
+                                <i class="fab fa-cc-paypal"></i>
+                                <i class="fab fa-apple-pay"></i>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="checkout-sidebar">
+                    <div class="order-summary-sticky">
+                        <h3>Order Summary</h3>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <div class="item-image">
+                                    <img src="https://via.placeholder.com/60" alt="Product">
+                                    <span class="item-qty">1</span>
+                                </div>
+                                <div class="item-details">
+                                    <h4>Diamond Solitaire Ring</h4>
+                                    <p>14K White Gold, 0.5ct</p>
+                                </div>
+                                <div class="item-price">$1,299.00</div>
+                            </div>
+                        </div>
+                        <div class="order-totals">
+                            <div class="total-row">
+                                <span>Subtotal</span>
+                                <span>$1,299.00</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Shipping</span>
+                                <span>Free</span>
+                            </div>
+                            <div class="total-row grand-total">
+                                <span>Total</span>
+                                <span>$1,299.00</span>
+                            </div>
+                        </div>
+                        <div class="shipping-info">
+                            <i class="fas fa-truck"></i>
+                            <div>
+                                <h4>Free Shipping</h4>
+                                <p>Estimated delivery: 3-5 business days</p>
+                            </div>
+                        </div>
+                        <div class="return-policy">
+                            <i class="fas fa-undo"></i>
+                            <div>
+                                <h4>Easy Returns</h4>
+                                <p>30-day return policy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="checkout-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <a href="#">Contact Us</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Shipping & Returns</a>
+                    <a href="#">Size Guide</a>
+                </div>
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <a href="#">Our Story</a>
+                    <a href="#">Ethical Sourcing</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">Accessibility</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <div class="newsletter">
+                        <h5>Sign up for exclusive offers</h5>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your email address">
+                            <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 LUXE GEMS. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-discover"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-animation">
+                <div class="success-checkmark"></div>
+                <h2 class="success-message">Order Placed Successfully!</h2>
+                <p>Thank you for your purchase. Your order #12345 has been confirmed.</p>
+                <div class="order-details">
+                    <p><strong>Estimated Delivery:</strong> Nov 24 - 26, 2023</p>
+                    <p>We've sent a confirmation email to your registered email address.</p>
+                </div>
+                <div class="modal-buttons">
+                    <a href="index.html" class="btn btn-primary">Continue Shopping</a>
+                    <a href="order-tracking.html" class="btn btn-outline">Track Order</a>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create particles
+            const particlesContainer = document.getElementById('particles');
+            if (particlesContainer) {
+                const particleCount = 15;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    // Random size between 2px and 6px
+                    const size = Math.random() * 4 + 2;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    // Random position
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+                    
+                    // Random animation duration between 10s and 30s
+                    const duration = Math.random() * 20 + 10;
+                    particle.style.animationDuration = `${duration}s`;
+                    
+                    // Random delay
+                    particle.style.animationDelay = `-${Math.random() * 20}s`;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+
+            // Payment method toggle
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            const paymentForms = {
+                'credit': document.getElementById('creditCardForm'),
+                'paypal': document.getElementById('paypalForm'),
+                'apple': document.getElementById('applePayForm')
+            };
+
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    paymentOptions.forEach(opt => opt.classList.remove('active'));
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Hide all forms
+                    Object.values(paymentForms).forEach(form => {
+                        if (form) form.style.display = 'none';
+                    });
+                    
+                    // Show selected form
+                    const paymentType = this.getAttribute('data-payment');
+                    if (paymentForms[paymentType]) {
+                        paymentForms[paymentType].style.display = 'block';
+                    }
+                });
+            });
+
+            // Order summary toggle
+            const orderSummaryToggle = document.querySelector('.order-summary-toggle .summary-header');
+            const orderSummary = document.querySelector('.order-summary');
+            
+            if (orderSummaryToggle && orderSummary) {
+                orderSummaryToggle.addEventListener('click', () => {
+                    orderSummary.style.display = orderSummary.style.display === 'none' ? 'block' : 'none';
+                    const icon = orderSummaryToggle.querySelector('i');
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                });
+            }
+
+            // Form submission
+            const form = document.getElementById('checkoutForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Show success modal
+                    const modal = document.getElementById('successModal');
+                    if (modal) {
+                        modal.style.display = 'flex';
+                    }
+                });
+            }
+
+            // Close modal when clicking outside
+            window.onclick = function(event) {
+                const modal = document.getElementById('successModal');
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        });
+    </script>
+</body>
+</html>
